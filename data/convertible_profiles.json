@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-13",
+  "profiles": {
+    "Alphabet Inc. 6.25% Series C (GOOGN)": {
+      "preferred_ticker": "GOOGN",
+      "common_ticker": "GOOGL",
+      "par": 50.0,
+      "coupon": 6.25,
+      "lower_collar": 351.87,
+      "upper_collar": 439.75,
+      "max_ratio": 0.1421,
+      "min_ratio": 0.1137,
+      "maturity_date": "2029-05-16",
+      "next_ex_dividend_date": "2027-01-30"
+    },
+    "Meta Platforms 6.50% Series A (METAM)": {
+      "preferred_ticker": "METAM",
+      "common_ticker": "META",
+      "par": 50.0,
+      "coupon": 6.5,
+      "lower_collar": 625.0,
+      "upper_collar": 734.2144,
+      "max_ratio": 0.08,
+      "min_ratio": 0.0681,
+      "maturity_date": "2029-08-15",
+      "next_ex_dividend_date": "2026-12-14",
+      "settlement_price_label": "20-Day VWAP at Maturity"
+    },
+    "KKR & Co. 6.25% Series D (KKR.PRD)": {
+      "preferred_ticker": "KKR-PD",
+      "common_ticker": "KKR",
+      "par": 50.0,
+      "coupon": 6.25,
+      "lower_collar": 120.77,
+      "upper_collar": 150.97,
+      "max_ratio": 0.414,
+      "min_ratio": 0.3312,
+      "maturity_date": "2028-03-01",
+      "next_ex_dividend_date": "2026-11-13"
+    }
+  }
+}

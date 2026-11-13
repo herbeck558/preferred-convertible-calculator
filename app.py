@@ -1,5 +1,6 @@
 from calendar import monthrange
-from datetime import date
+from datetime import date, datetime
+from pathlib import Path
 
 import streamlit as st
 import numpy as np
@@ -19,106 +20,70 @@ except ImportError:
     HAS_PLOTLY = False
 
 st.title("📊 Advanced Convertible Preferred Stock Modeler")
-st.markdown("Analyze structured collar conversion profiles, toggle live asset discovery feeds, and review terminal cash flows.")
+st.markdown("Analyze curated convertible preferred profiles, model returns, and review terminal cash flows.")
 
-# 1. CORE DEFINED PRESETS (Forces GOOGN as position zero default index)
-PRESET_PROFILES = {
-    "Alphabet Inc. 6.25% Series C (GOOGN)": {
-        "preferred_ticker": "GOOGN", "common_ticker": "GOOGL", "par": 50.0, "coupon": 6.25,
-        "lower_collar": 351.87, "upper_collar": 439.75, "max_ratio": 0.14210, "min_ratio": 0.11370,
-        "maturity_date": "2029-05-16", "next_ex_dividend_date": "2027-01-30"
-    },
-    "Meta Platforms 6.50% Series A (META Pfd)": {
-        "preferred_ticker": "META", "common_ticker": "META", "par": 50.0, "coupon": 6.50,
-        "lower_collar": 312.50, "upper_collar": 367.10, "max_ratio": 0.16000, "min_ratio": 0.13620,
-        "maturity_date": "2029-08-15", "next_ex_dividend_date": "2026-12-14"
-    },
-    "KKR & Co. 6.25% Series D (KKR.PRD)": {
-        "preferred_ticker": "KKR-PD", "common_ticker": "KKR", "par": 50.0, "coupon": 6.25,
-        "lower_collar": 120.77, "upper_collar": 150.97, "max_ratio": 0.41400, "min_ratio": 0.33120,
-        "maturity_date": "2028-03-01", "next_ex_dividend_date": "2026-11-13"
-    },
-    "Custom (Manual Input / LLM Overwrite)": None
-}
 
-# 2. REAL-TIME SEC DISCOVERY WIDGET 
-st.sidebar.header("🔍 SEC EDGAR Live Discovery")
-enable_sec_lookup = st.sidebar.checkbox("Search Live SEC Database")
+def load_profile_catalog():
+    catalog_path = Path(__file__).parent / "data" / "convertible_profiles.json"
+    with catalog_path.open(encoding="utf-8") as catalog_file:
+        catalog = json.load(catalog_file)
+    profiles = catalog.get("profiles")
+    if not isinstance(profiles, dict) or not profiles:
+        raise ValueError(f"No curated offering profiles found in {catalog_path}.")
+    return catalog
 
-discovered_filing_text = ""
 
-if enable_sec_lookup:
-    user_email = st.sidebar.text_input(
-        "Your Email (Required by SEC Rules)", 
-        placeholder="analyst@example.com",
-        help="The SEC requires automated tools to provide an identity header to avoid throttling."
+def load_sec_candidate_catalog():
+    catalog_path = Path(__file__).parent / "data" / "sec_candidates.json"
+    with catalog_path.open(encoding="utf-8") as catalog_file:
+        return json.load(catalog_file)
+
+
+PROFILE_CATALOG = load_profile_catalog()
+PRESET_PROFILES = {}
+for profile_name, profile in PROFILE_CATALOG["profiles"].items():
+    maturity_date = profile.get("maturity_date")
+    if not maturity_date or date.fromisoformat(maturity_date) < date.today():
+        continue
+    PRESET_PROFILES[profile_name] = profile
+PRESET_PROFILES["Custom (Manual Input / LLM Overwrite)"] = None
+
+st.sidebar.header("Curated offering catalog")
+st.sidebar.caption(
+    f"Model profiles last curated: {PROFILE_CATALOG.get('updated_at', 'Unknown')}"
+)
+CANDIDATE_CATALOG = load_sec_candidate_catalog()
+last_sec_check = CANDIDATE_CATALOG.get("last_checked_at")
+if last_sec_check:
+    st.sidebar.caption(f"Last weekly SEC scan: {last_sec_check}")
+else:
+    st.sidebar.caption("Weekly SEC scan has not completed yet.")
+failed_sec_accessions = CANDIDATE_CATALOG.get("failed_accessions", [])
+if failed_sec_accessions:
+    st.sidebar.warning(
+        f"The last SEC scan could not inspect {len(failed_sec_accessions)} filing(s); "
+        "check the GitHub Action log before relying on its candidate list."
     )
-    search_ticker = st.sidebar.text_input("Filter by Core Ticker (e.g. META, GOOGL)", value="").strip().upper()
-    
-    if st.sidebar.button("📡 Search SEC Registry") and user_email:
-        with st.sidebar.spinner("Querying SEC EDGAR Engine..."):
-            try:
-                sec_search_url = "https://efts.sec.gov/LATEST/search-index"
-                query_string = '"mandatory convertible preferred stock"'
-                if search_ticker:
-                    query_string += f" AND {search_ticker}"
-                
-                payload = {
-                    "q": query_string,
-                    "dateRange": "all",
-                    "startdt": "2023-01-01",
-                    "forms": ["424B5", "424B2", "8-K"]
-                }
-                
-                headers = {
-                    "User-Agent": f"Preferred Convertible Modeler {user_email}",
-                    "Accept-Encoding": "gzip, deflate",
-                }
-                response = requests.get(sec_search_url, params=payload, headers=headers, timeout=20)
-                
-                if response.status_code == 200:
-                    hits = response.json().get("hits", {}).get("hits", [])
-                    if hits:
-                        st.sidebar.success(f"Discovered {len(hits)} matching SEC filings!")
-                        
-                        filing_options = {}
-                        for item in hits:
-                            source = item.get("_source", {})
-                            doc_title = f"{source.get('display_names', ['Unknown Filer'])} ({source.get('form', 'Filing')}) - {source.get('file_date', '')}"
-                            
-                            accession_num = source.get("adsh", "").replace("-", "")
-                            doc_name = source.get("primary_doc_name", "")
-                            cik = str(source.get("cik", "")).lstrip("0")
-                            full_url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession_num}/{doc_name}"
-                            filing_options[doc_title] = full_url
-                        
-                        selected_doc = st.sidebar.selectbox("Select a filing to pull text for the AI parser:", list(filing_options.keys()))
-                        target_url = filing_options[selected_doc]
-                        st.sidebar.markdown(f"🔗 [Open Original SEC Document]({target_url})")
-                        
-                        with st.spinner("Slicing document text structure..."):
-                            doc_response = requests.get(target_url, headers=headers, timeout=10)
-                            raw_html = doc_response.text
-                            
-                            match_idx = raw_html.lower().find("conversion rate")
-                            if match_idx == -1:
-                                match_idx = raw_html.lower().find("preferred stock")
-                                
-                            start_p = max(0, match_idx - 500)
-                            sliced_text = raw_html[start_p:start_p+4000]
-                            discovered_filing_text = re.sub('<[^<]+?>', '', sliced_text)
-                            st.sidebar.caption("✅ Text snippet successfully captured. Ready to run the AI Extractor below.")
-                    else:
-                        st.sidebar.warning("No matching convertible registrations found for this filter criteria.")
-                elif response.status_code == 403:
-                    st.sidebar.error(
-                        "SEC refused this request (403). Verify the contact email in the User-Agent; "
-                        "the SEC may also restrict requests from shared or hosted IP addresses."
-                    )
-                else:
-                    st.sidebar.error(f"SEC Portal Error Connection Code: {response.status_code}")
-            except Exception as e:
-                st.sidebar.error(f"Discovery Connectivity Interruption: {str(e)}")
+
+pending_candidates = [
+    candidate
+    for candidate in CANDIDATE_CATALOG.get("candidates", [])
+    if candidate.get("review_status", "pending") == "pending"
+]
+with st.sidebar.expander(f"SEC candidates pending review ({len(pending_candidates)})"):
+    if not pending_candidates:
+        st.caption("No recent candidates are waiting for review.")
+    else:
+        st.caption(
+            "These recent filings are leads, not verified or model-ready profiles. "
+            "Review the linked filings and manually add complete terms to "
+            "data/convertible_profiles.json."
+        )
+        for candidate in pending_candidates:
+            st.markdown(
+                f"- [{candidate.get('company') or candidate['cik']} "
+                f"({candidate.get('filed', 'date unknown')})]({candidate['url']})"
+            )
 
 # Define active preset selection window 
 selected_preset = st.selectbox("📂 Select a Known Preferred Asset Profile:", list(PRESET_PROFILES.keys()), index=0)
@@ -142,6 +107,7 @@ if PRESET_PROFILES[selected_preset]:
     defaults["min_ratio"] = cfg["min_ratio"]
     defaults["maturity_date"] = date.fromisoformat(cfg["maturity_date"])
     defaults["next_ex_dividend_date"] = date.fromisoformat(cfg["next_ex_dividend_date"])
+    settlement_price_label = cfg.get("settlement_price_label", "Underlying Stock Price at Maturity")
     
     with st.spinner(f"Updating market data for {cfg['preferred_ticker']} / {cfg['common_ticker']}..."):
         try:
@@ -158,15 +124,17 @@ if PRESET_PROFILES[selected_preset]:
 st.sidebar.markdown("---")
 st.sidebar.header("🤖 AI Parameter Extractor")
 use_llm = st.sidebar.checkbox("Enable AI Text Parsing Engine")
+prospectus_text = st.sidebar.text_area(
+    "Prospectus Text (editable and copyable)",
+    key="prospectus_text",
+    height=250,
+)
 
 if use_llm:
     try: 
         hf_token = st.secrets["HF_TOKEN"]
     except KeyError: 
         hf_token = None
-    
-    input_text_payload = discovered_filing_text if discovered_filing_text else ""
-    prospectus_text = st.sidebar.text_area("Prospectus Input Clipboard Frame:", value=input_text_payload, height=150)
     
     if st.sidebar.button("🤖 Run AI Extractor") and hf_token:
         with st.sidebar.spinner("Processing extracted financial payload..."):
@@ -175,6 +143,8 @@ if use_llm:
                 headers = {"Authorization": f"Bearer {hf_token}"}
                 system_instruction = (
                     "You are a precise financial parser. You must output ONLY valid raw JSON data matching this exact template layout. "
+                    "When multiple filing documents are provided, prefer final prospectus and closing exhibits over preliminary announcements. "
+                    "For mandatory convertibles, map the stated Mandatory Conversion Date to maturity_date; do not infer missing dates. "
                     "Do not wrap it in markdown code blocks. Template: "
                     '{"ticker": "XYZ", "market_price": 50.0, "par": 50.0, "coupon": 6.25, "lower_collar": 100.0, "upper_collar": 150.0, '
                     '"max_ratio": 0.1421, "min_ratio": 0.1137, "maturity_date": "YYYY-MM-DD", '
@@ -221,6 +191,7 @@ if PRESET_PROFILES[selected_preset]:
     maturity_date = defaults["maturity_date"]
     next_ex_dividend_date = defaults["next_ex_dividend_date"]
 else:
+    settlement_price_label = "Underlying Stock Price at Maturity"
     date_col1, date_col2 = st.columns(2)
     with date_col1:
         maturity_date = st.date_input("Maturity Date", value=defaults["maturity_date"])
@@ -277,7 +248,7 @@ net_breakeven_common_price = round(float(net_cost_basis / max_r), 2) if max_r > 
 # 5. MATURITY TARGET CONTROLLER
 st.header("📈 Step 2: Set Maturity Projection Target")
 slider_label = (
-    f"Hypothetical Equity Price at Maturity ($) "
+    f"Hypothetical {settlement_price_label} ($) "
     f" | [ LIVE TODAY: ${defaults['common_price']:.2f} ] "
     f" | [ NET BREAK-EVEN FLOOR: ${net_breakeven_common_price:.2f} ]"
 )
@@ -290,7 +261,7 @@ def get_payout_for_price(p):
         zone = "Below Floor (Max Ratio)"
     elif p >= upper_c:
         ratio = min_r
-        zone = "Above Cap (Min Ratio)"
+        zone = "Above Upper Threshold (Min Ratio)"
     else:
         ratio = par / p
         zone = "Inside Collar (Variable)"
@@ -338,7 +309,7 @@ if HAS_PLOTLY:
     fig.add_vline(x=net_breakeven_common_price, line_width=1.5, line_dash="dot", line_color="purple", annotation_text=" True Break-Even Floor")
     
     fig.add_trace(go.Scatter(x=[target_stock_price], y=[total_val], mode='markers', name='Your Simulated Target Point', marker=dict(size=12, color='orange')))
-    fig.update_layout(xaxis_title="Underlying Common Stock Price at Maturity ($)", yaxis_title="Total Realized Value (Stock + Dividends) ($)", template="plotly_white")
+    fig.update_layout(xaxis_title=f"{settlement_price_label} ($)", yaxis_title="Total Realized Value (Stock + Dividends) ($)", template="plotly_white")
     st.plotly_chart(fig, use_container_width=True)
 
 # 7. ADDED SCENARIO MATRIX BLOCK

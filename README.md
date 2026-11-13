@@ -72,6 +72,8 @@ You can host this tool on the web completely for free so other users can access 
 3. Upload your production files into the repository:
    * `app.py`
    * `requirements.txt`
+   * `data/convertible_profiles.json`
+   * `data/sec_candidates.json`
    * *(Do NOT upload the `.streamlit` folder or your `secrets.toml` file to GitHub)*
 
 ### 2. Connect to Streamlit Community Cloud
@@ -95,11 +97,12 @@ Click the **"Deploy!"** button. Streamlit will instantly provision an isolated e
 
 ## 🔍 Features & Operational Workflow
 
-### Real-Time SEC Discovery Engine
-The sidebar contains an automated portal into the **SEC EDGAR Index Registry**. By inputting a corporate email address (required under fair-access rules by the SEC) and filtering by an underlying ticker, the application will:
-1. Programmatically scan SEC endpoints for recent `424B5` and `424B2` prospectus filings.
-2. Locate keyword anchors matching conversion threshold parameters.
-3. Automatically slice and clean the document's HTML structures down into a text block ready for parsing via the **Hugging Face AI Extractor**.
+### Curated Convertible Offering Catalog
+The app loads model-ready profiles from [`data/convertible_profiles.json`](./data/convertible_profiles.json). Only reviewed profiles with a future mandatory conversion date are selectable; profiles whose mandatory conversion date has passed are hidden. This date-based rule cannot detect early redemptions or conversions. The file currently includes the hand-curated GOOGN, METAM, and KKR profiles. Update its `updated_at` date when changing the curated profiles.
+
+A scheduled GitHub Action runs [`scripts/update_sec_candidates.py`](./scripts/update_sec_candidates.py) every Monday. It searches only the previous 30 days of Form 8-K filings for "Certificate of Designations," checks the filing and exhibits for mandatory convertible preferred stock, and records nearby prospectus links in [`data/sec_candidates.json`](./data/sec_candidates.json). These are review leads, not active or model-ready profiles; the workflow never adds them to the selectable catalog automatically. The sidebar shows the last scan and pending candidates. Review filing terms, add complete model parameters to `convertible_profiles.json`, update its `updated_at`, and mark reviewed candidate rows in `sec_candidates.json` as appropriate.
+
+To enable the workflow, add a repository Actions secret named `SEC_CONTACT_EMAIL` with the contact email used in the SEC User-Agent. Ensure GitHub Actions are enabled and the workflow token may write repository contents. The workflow can also be started manually from the repository's **Actions** tab.
 
 ### Maturity and Distribution Schedule
 Preset profiles include a maturity date and next ex-dividend date. For custom profiles, enter both dates to calculate remaining quarterly distributions. The dashboard displays the maturity date, upcoming ex-dividend date, and calculated quarter count.
@@ -109,3 +112,13 @@ Located at the bottom of the interface workspace under **Step 3**, this financia
 *   A **-30% and -15% market stress-test** configuration.
 *   The **exact inflection barriers** of the underlying structural lower floor and upper cap collar walls.
 *   **Outperformance trajectories (+15% / +30%)**, mapping out changing conversion ratio adjustments, absolute holding returns, and compounded annualized internal rate of return variations simultaneously.
+
+### Meta Platforms 6.50% Series A Mandatory Convertible
+
+The Meta preset uses depositary-share ticker **METAM** and underlying common-stock ticker **META**. Its modeled terms are a $50 liquidation preference, a 6.50% annual dividend ($3.25 per year, paid quarterly in this model), a maximum conversion rate of 0.0800 shares, and a minimum conversion rate of 0.0681 shares. At maturity, the preferred converts to shares; the model does not treat the $50 liquidation preference as a cash redemption.
+
+The conversion rate is modeled against the 20-day VWAP at maturity:
+
+* At or below $625.00, the rate is 0.0800 shares.
+* Between $625.00 and $734.2144, the rate is $50 divided by the VWAP, yielding $50 of stock value within this interval.
+* At or above $734.2144, the rate is 0.0681 shares. There is no dollar cap on the stock value above this threshold.
