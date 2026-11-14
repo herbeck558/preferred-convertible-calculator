@@ -1,7 +1,181 @@
 {
   "schema_version": 1,
-  "last_checked_at": null,
-  "window_start": null,
-  "window_end": null,
-  "candidates": []
+  "last_checked_at": "2026-11-14T00:59:36+00:00",
+  "window_start": "2026-10-15",
+  "window_end": "2026-11-14",
+  "failed_accessions": [],
+  "candidates": [
+    {
+      "company": "ACCURAY INC  (ARAY)  (CIK 0001138723)",
+      "cik": "1138723",
+      "filed": "2026-11-13",
+      "accession": "000143774926036943",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1138723/000143774926036943/aray20261111_8k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "MERCER INTERNATIONAL INC.  (MERC)  (CIK 0001333274)",
+      "cik": "1333274",
+      "filed": "2026-11-10",
+      "accession": "000119312526454094",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1333274/000119312526454094/d112556d8k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "CVR ENERGY INC  (CVI)  (CIK 0001376139)",
+      "cik": "1376139",
+      "filed": "2026-11-03",
+      "accession": "000119312526444428",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526444428/d87305d8k.htm",
+      "related_prospectuses": [
+        {
+          "form": "424B5",
+          "filed": "2026-11-05",
+          "accession": "000119312526448369",
+          "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526448369/d162994d424b5.htm"
+        },
+        {
+          "form": "424B5",
+          "filed": "2026-11-03",
+          "accession": "000119312526444475",
+          "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526444475/d162994d424b5.htm"
+        }
+      ],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "MERCER INTERNATIONAL INC.  (MERC)  (CIK 0001333274)",
+      "cik": "1333274",
+      "filed": "2026-11-03",
+      "accession": "000119312526444106",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1333274/000119312526444106/d159472d8k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "Meta Platforms, Inc.  (META)  (CIK 0001326801)",
+      "cik": "1326801",
+      "filed": "2026-10-29",
+      "accession": "000119312526438017",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526438017/d183592d8k.htm",
+      "related_prospectuses": [
+        {
+          "form": "424B5",
+          "filed": "2026-11-06",
+          "accession": "000119312526450754",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450754/d44678d424b5.htm"
+        },
+        {
+          "form": "424B5",
+          "filed": "2026-11-05",
+          "accession": "000119312526448015",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526448015/d135326d424b5.htm"
+        },
+        {
+          "form": "424B5",
+          "filed": "2026-11-04",
+          "accession": "000119312526446110",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526446110/d44678d424b5.htm"
+        },
+        {
+          "form": "424B5",
+          "filed": "2026-11-03",
+          "accession": "000119312526444440",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526444440/d135326d424b5.htm"
+        },
+        {
+          "form": "424B5",
+          "filed": "2026-10-28",
+          "accession": "000119312526436410",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436410/d94886d424b5.htm"
+        },
+        {
+          "form": "424B5",
+          "filed": "2026-10-28",
+          "accession": "000119312526436405",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436405/d133631d424b5.htm"
+        },
+        {
+          "form": "424B5",
+          "filed": "2026-10-26",
+          "accession": "000119312526431043",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431043/d133631d424b5.htm"
+        },
+        {
+          "form": "424B5",
+          "filed": "2026-10-26",
+          "accession": "000119312526431040",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431040/d94886d424b5.htm"
+        }
+      ],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "Limitless X Holdings Inc.  (LIMX)  (CIK 0001803977)",
+      "cik": "1803977",
+      "filed": "2026-10-23",
+      "accession": "000149315226048160",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315226048160/form8-k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "Zevia PBC  (ZVIA)  (CIK 0001854139)",
+      "cik": "1854139",
+      "filed": "2026-10-23",
+      "accession": "000143774926033400",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926033400/zvia20261022_8k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "Lucid Diagnostics Inc.  (LUCD)  (CIK 0001799011)",
+      "cik": "1799011",
+      "filed": "2026-10-22",
+      "accession": "000149315226048114",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1799011/000149315226048114/form8-k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "Vivos Therapeutics, Inc.  (VVOS)  (CIK 0001716166)",
+      "cik": "1716166",
+      "filed": "2026-10-19",
+      "accession": "000149315226047601",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315226047601/form8-k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "Vivos Therapeutics, Inc.  (VVOS)  (CIK 0001716166)",
+      "cik": "1716166",
+      "filed": "2026-10-15",
+      "accession": "000149315226047158",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315226047158/form8-k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    }
+  ]
 }
