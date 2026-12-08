@@ -1,10 +1,21 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-12-01T03:50:34+00:00",
-  "window_start": "2026-11-01",
-  "window_end": "2026-12-01",
+  "last_checked_at": "2026-12-08T02:58:05+00:00",
+  "window_start": "2026-11-08",
+  "window_end": "2026-12-08",
   "failed_accessions": [],
   "candidates": [
+    {
+      "company": "MN8 Energy Holdings LLC  (CIK 0002136853)",
+      "cik": "2136853",
+      "filed": "2026-12-01",
+      "accession": "000213685326000005",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2136853/000213685326000005/mn8-20261124.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
     {
       "company": "ACCURAY INC  (ARAY)  (CIK 0001138723)",
       "cik": "1138723",
