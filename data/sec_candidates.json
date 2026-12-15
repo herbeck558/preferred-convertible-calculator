@@ -1,10 +1,43 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-12-08T02:58:05+00:00",
-  "window_start": "2026-11-08",
-  "window_end": "2026-12-08",
+  "last_checked_at": "2026-12-15T10:48:55+00:00",
+  "window_start": "2026-11-15",
+  "window_end": "2026-12-15",
   "failed_accessions": [],
   "candidates": [
+    {
+      "company": "FLEX LTD.  (FLEX)  (CIK 0000866374)",
+      "cik": "866374",
+      "filed": "2026-12-14",
+      "accession": "000119312526495915",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/866374/000119312526495915/d176167d8k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "Axiom Solutions International, Inc.  (AXM)  (CIK 0002130999)",
+      "cik": "2130999",
+      "filed": "2026-12-14",
+      "accession": "000119312526495914",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130999/000119312526495914/d356370d8k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "Gloo Holdings, Inc.  (GLOO)  (CIK 0002069785)",
+      "cik": "2069785",
+      "filed": "2026-12-08",
+      "accession": "000119312526491016",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2069785/000119312526491016/gloo-20261208.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
     {
       "company": "MN8 Energy Holdings LLC  (CIK 0002136853)",
       "cik": "2136853",
