@@ -1,6 +1,7 @@
 from calendar import monthrange
-from datetime import date, datetime
+from datetime import date, datetime, time
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import streamlit as st
 import numpy as np
@@ -37,6 +38,59 @@ def load_sec_candidate_catalog():
     catalog_path = Path(__file__).parent / "data" / "sec_candidates.json"
     with catalog_path.open(encoding="utf-8") as catalog_file:
         return json.load(catalog_file)
+
+
+def get_latest_underlying_quote(ticker):
+    stock = yf.Ticker(ticker)
+    try:
+        intraday_history = stock.history(
+            period="1d", interval="1m", prepost=True
+        )
+        prices = intraday_history["Close"].dropna()
+        if not prices.empty:
+            return (
+                float(prices.iloc[-1]),
+                prices.index[-1],
+                "1-minute quote (extended-hours data included when available)",
+            )
+    except Exception:
+        pass
+
+    daily_history = stock.history(period="5d", interval="1d")
+    prices = daily_history["Close"].dropna()
+    if not prices.empty:
+        return (
+            float(prices.iloc[-1]),
+            regular_session_close_timestamp(prices.index[-1]),
+            "Latest regular-session close (intraday quote unavailable)",
+        )
+    return None, None, "Underlying quote unavailable"
+
+
+def regular_session_close_timestamp(timestamp):
+    if hasattr(timestamp, "to_pydatetime"):
+        timestamp = timestamp.to_pydatetime()
+    timezone = timestamp.tzinfo or ZoneInfo("America/New_York")
+    return datetime.combine(timestamp.date(), time(16), tzinfo=timezone)
+
+
+def describe_quote_time(timestamp):
+    if hasattr(timestamp, "to_pydatetime"):
+        timestamp = timestamp.to_pydatetime()
+    if timestamp.tzinfo is None:
+        timestamp = timestamp.replace(tzinfo=ZoneInfo("America/New_York"))
+
+    now = datetime.now(timestamp.tzinfo)
+    minutes_old = max(0, int((now - timestamp).total_seconds() // 60))
+    if minutes_old < 1:
+        age = "less than a minute ago"
+    elif minutes_old < 60:
+        age = f"{minutes_old} min ago"
+    else:
+        hours, remaining_minutes = divmod(minutes_old, 60)
+        age = f"{hours} hr {remaining_minutes} min ago"
+
+    return f"{timestamp:%b %d, %Y %I:%M %p %Z} ({age})"
 
 
 PROFILE_CATALOG = load_profile_catalog()
@@ -96,6 +150,9 @@ defaults = {
 }
 
 # Execute dynamic background price parsing sequence
+underlying_quote_timestamp = None
+underlying_quote_source = None
+underlying_quote_warning = None
 if PRESET_PROFILES[selected_preset]:
     cfg = PRESET_PROFILES[selected_preset]
     defaults["ticker"] = cfg["preferred_ticker"]
@@ -112,13 +169,52 @@ if PRESET_PROFILES[selected_preset]:
     with st.spinner(f"Updating market data for {cfg['preferred_ticker']} / {cfg['common_ticker']}..."):
         try:
             pref_stock = yf.Ticker(cfg["preferred_ticker"])
-            common_stock = yf.Ticker(cfg["common_ticker"])
-            defaults["market_price"] = round(float(pref_stock.history(period="1d")["Close"].iloc[-1]), 2)
-            defaults["common_price"] = round(float(common_stock.history(period="1d")["Close"].iloc[-1]), 2)
-            st.toast("Updated active equity quote metrics!", icon="📈")
         except Exception:
             defaults["market_price"] = 41.25 if cfg["preferred_ticker"] == "GOOGN" else 50.0
-            defaults["common_price"] = 180.00
+            st.warning(
+                f"Could not retrieve {cfg['preferred_ticker']} preferred-share pricing; "
+                f"using the preset fallback of ${defaults['market_price']:.2f}."
+            )
+        else:
+            try:
+                preferred_history = pref_stock.history(period="1d")
+                preferred_prices = preferred_history["Close"].dropna()
+                if preferred_prices.empty:
+                    raise ValueError("No recent preferred-share closing price was returned.")
+                defaults["market_price"] = round(float(preferred_prices.iloc[-1]), 2)
+            except Exception:
+                defaults["market_price"] = 41.25 if cfg["preferred_ticker"] == "GOOGN" else 50.0
+                st.warning(
+                    f"Could not retrieve {cfg['preferred_ticker']} preferred-share pricing; "
+                    f"using the preset fallback of ${defaults['market_price']:.2f}."
+                )
+
+        try:
+            common_price, underlying_quote_timestamp, underlying_quote_source = (
+                get_latest_underlying_quote(cfg["common_ticker"])
+            )
+            if common_price is not None:
+                defaults["common_price"] = round(common_price, 2)
+            else:
+                underlying_quote_warning = (
+                    f"Could not retrieve a current {cfg['common_ticker']} quote; "
+                    f"the model is using its fallback input of "
+                    f"${defaults['common_price']:.2f}."
+                )
+        except Exception:
+            underlying_quote_source = "Underlying quote unavailable"
+            underlying_quote_warning = (
+                f"Could not retrieve a current {cfg['common_ticker']} quote; "
+                f"the model is using its fallback input of ${defaults['common_price']:.2f}."
+            )
+
+    if underlying_quote_timestamp:
+        st.caption(
+            f"{cfg['common_ticker']} quote: ${defaults['common_price']:.2f} · "
+            f"{describe_quote_time(underlying_quote_timestamp)} · {underlying_quote_source}."
+        )
+    elif underlying_quote_warning:
+        st.warning(underlying_quote_warning)
 
 # 3. SECURE EXTRACTION BLOCK
 st.sidebar.markdown("---")
@@ -249,7 +345,7 @@ net_breakeven_common_price = round(float(net_cost_basis / max_r), 2) if max_r > 
 st.header("📈 Step 2: Set Maturity Projection Target")
 slider_label = (
     f"Hypothetical {settlement_price_label} ($) "
-    f" | [ LIVE TODAY: ${defaults['common_price']:.2f} ] "
+    f" | [ LATEST UNDERLYING QUOTE: ${defaults['common_price']:.2f} ] "
     f" | [ NET BREAK-EVEN FLOOR: ${net_breakeven_common_price:.2f} ]"
 )
 target_stock_price = st.slider(slider_label, min_value=float(lower_c * 0.4), max_value=float(upper_c * 1.6), value=float(defaults["common_price"]), step=1.0)
@@ -305,8 +401,8 @@ if HAS_PLOTLY:
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=stock_prices, y=total_payouts, mode='lines', name='Total Value Curve Profile', line=dict(color='#2ca02c', width=3)))
     fig.add_trace(go.Scatter(x=[stock_prices[0], stock_prices[-1]], y=[mkt_prc, mkt_prc], mode='lines', name='Net Preferred Cost Basis Floor', line=dict(color='red', dash='dash')))
-    fig.add_vline(x=defaults["common_price"], line_width=1.5, line_dash="dot", line_color="blue", annotation_text=" Live Price Intercept")
-    fig.add_vline(x=net_breakeven_common_price, line_width=1.5, line_dash="dot", line_color="purple", annotation_text=" True Break-Even Floor")
+    fig.add_vline(x=defaults["common_price"], line_width=1.5, line_dash="dot", line_color="blue", annotation_text=" Live Price Intercept", annotation_position="top")
+    fig.add_vline(x=net_breakeven_common_price, line_width=1.5, line_dash="dot", line_color="purple", annotation_text=f" True Break-Even Floor: ${net_breakeven_common_price:.2f}", annotation_position="top", annotation_yshift=24)
     
     fig.add_trace(go.Scatter(x=[target_stock_price], y=[total_val], mode='markers', name='Your Simulated Target Point', marker=dict(size=12, color='orange')))
     fig.update_layout(xaxis_title=f"{settlement_price_label} ($)", yaxis_title="Total Realized Value (Stock + Dividends) ($)", template="plotly_white")
