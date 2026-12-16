@@ -13,8 +13,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/866374/000119312526495915/d176167d8k.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: this 8-K and its exhibits concern Axiom's spin-off from Flex and contain information-statement materials, not a convertible preferred offering."
     },
     {
       "company": "Axiom Solutions International, Inc.  (AXM)  (CIK 0002130999)",
@@ -24,8 +24,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/2130999/000119312526495914/d356370d8k.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: this 8-K and its exhibits concern Axiom's spin-off from Flex and contain information-statement materials, not a convertible preferred offering."
     },
     {
       "company": "Gloo Holdings, Inc.  (GLOO)  (CIK 0002069785)",
@@ -35,8 +35,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/2069785/000119312526491016/gloo-20261208.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: Series A is an optional-conversion private preferred financing; issuer-forced conversion is conditional on a post-second-anniversary market-price trigger. No fixed mandatory conversion date or collar terms for this model."
     },
     {
       "company": "MN8 Energy Holdings LLC  (CIK 0002136853)",
@@ -46,8 +46,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/2136853/000213685326000005/mn8-20261124.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: these are convertible preferred units of a private LLC, not a publicly traded mandatory-convertible preferred security with the model's required terms."
     },
     {
       "company": "ACCURAY INC  (ARAY)  (CIK 0001138723)",
@@ -57,8 +57,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1138723/000143774926036943/aray20261111_8k.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: Series A has an 8% cumulative dividend and holder conversion right; issuer-forced conversion is triggered by a stock-price test, not a fixed mandatory conversion date. No collar structure for this model."
     },
     {
       "company": "MERCER INTERNATIONAL INC.  (MERC)  (CIK 0001333274)",
@@ -68,8 +68,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1333274/000119312526454094/d112556d8k.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: this filing concerns Mercer's Chapter 11 restructuring plan and proposed new convertible preferred securities, not a completed, model-ready public mandatory-convertible offering."
     },
     {
       "company": "CVR ENERGY INC  (CVI)  (CIK 0001376139)",
@@ -92,8 +92,8 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526444475/d162994d424b5.htm"
         }
       ],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: the A-1 preferred converts at the holder's option; the separate A-2 converts one-for-one after a regulatory waiting period and has no dividends. Neither has the model's collar-based conversion terms."
     },
     {
       "company": "MERCER INTERNATIONAL INC.  (MERC)  (CIK 0001333274)",
@@ -103,8 +103,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1333274/000119312526444106/d159472d8k.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: this is Mercer's Chapter 11 restructuring announcement describing proposed new convertible preferred securities; the later November 10 filing covers the same plan. Not a completed model-ready public offering."
     },
     {
       "company": "Meta Platforms, Inc.  (META)  (CIK 0001326801)",
@@ -163,8 +163,8 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431040/d94886d424b5.htm"
         }
       ],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: this is the closing filing for Meta's 6.50% Series A Mandatory Convertible Preferred, already represented by the METAM profile in convertible_profiles.json; no duplicate preset added."
     },
     {
       "company": "Limitless X Holdings Inc.  (LIMX)  (CIK 0001803977)",
@@ -174,8 +174,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315226048160/form8-k.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: Class F converts one-for-one, pays no dividends, and may be forced to convert only on specified events or price/listing triggers. No fixed mandatory conversion date or collar terms."
     },
     {
       "company": "Zevia PBC  (ZVIA)  (CIK 0001854139)",
@@ -185,8 +185,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926033400/zvia20261022_8k.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: Series A is a private 6% convertible preferred with a $1.448 initial conversion price; issuer-forced conversion is optional after year three and market/listing conditions. No fixed conversion date or collar terms."
     },
     {
       "company": "Lucid Diagnostics Inc.  (LUCD)  (CIK 0001799011)",
@@ -196,8 +196,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1799011/000149315226048114/form8-k.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: Series C is a private convertible preferred; mandatory conversion applies only in specified designated/fundamental transactions, not on a scheduled date. Not a collar-based model preset."
     },
     {
       "company": "Vivos Therapeutics, Inc.  (VVOS)  (CIK 0001716166)",
@@ -207,8 +207,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315226047601/form8-k.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: Series C Preferred was issued in connection with an asset-exchange transaction; its certificate provides no mandatory or cumulative dividends and no scheduled mandatory conversion. Not a catalog fit."
     },
     {
       "company": "Vivos Therapeutics, Inc.  (VVOS)  (CIK 0001716166)",
@@ -218,8 +218,8 @@
       "form": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315226047158/form8-k.htm",
       "related_prospectuses": [],
-      "review_status": "pending",
-      "review_notes": ""
+      "review_status": "reviewed",
+      "review_notes": "Reviewed: this earlier 8-K announces the same Vivos/SOD asset-exchange transaction later reported with the Series C certificate; no scheduled mandatory-convertible preferred terms."
     }
   ]
 }
