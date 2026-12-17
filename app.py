@@ -124,7 +124,9 @@ pending_candidates = [
     for candidate in CANDIDATE_CATALOG.get("candidates", [])
     if candidate.get("review_status", "pending") == "pending"
 ]
-with st.sidebar.expander(f"SEC candidates pending review ({len(pending_candidates)})"):
+with st.sidebar.expander(
+    f"SEC candidates pending review ({len(pending_candidates)})", expanded=False
+):
     if not pending_candidates:
         st.caption("No recent candidates are waiting for review.")
     else:
