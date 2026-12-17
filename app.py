@@ -1,15 +1,18 @@
-from calendar import monthrange
 from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import streamlit as st
 import numpy as np
-import numpy_financial as npf
 import requests
 import json
 import re
 import yfinance as yf
+from convertible_model import (
+    get_active_profiles,
+    get_payout_for_price,
+    get_remaining_distribution_schedule,
+)
 
 # Page styling configuration
 st.set_page_config(
@@ -98,12 +101,7 @@ def describe_quote_time(timestamp):
 
 
 PROFILE_CATALOG = load_profile_catalog()
-PRESET_PROFILES = {}
-for profile_name, profile in PROFILE_CATALOG["profiles"].items():
-    maturity_date = profile.get("maturity_date")
-    if not maturity_date or date.fromisoformat(maturity_date) < date.today():
-        continue
-    PRESET_PROFILES[profile_name] = profile
+PRESET_PROFILES = get_active_profiles(PROFILE_CATALOG["profiles"])
 PRESET_PROFILES["Custom (Manual Input / LLM Overwrite)"] = None
 
 st.sidebar.header("Curated offering catalog")
@@ -307,31 +305,6 @@ if maturity_date is None or next_ex_dividend_date is None:
     st.stop()
 
 
-def add_months(value, months):
-    month_index = value.month - 1 + months
-    year = value.year + month_index // 12
-    month = month_index % 12 + 1
-    day = min(value.day, monthrange(year, month)[1])
-    return date(year, month, day)
-
-
-def get_remaining_distribution_schedule(maturity, next_ex_dividend, as_of=None):
-    as_of = as_of or date.today()
-    quarter_index = 0
-    while add_months(next_ex_dividend, quarter_index * 3) <= as_of:
-        quarter_index += 1
-
-    upcoming_ex_dividend = add_months(next_ex_dividend, quarter_index * 3)
-    if maturity <= as_of:
-        return upcoming_ex_dividend, 0
-
-    quarters = 0
-    while add_months(next_ex_dividend, quarter_index * 3) <= maturity:
-        quarters += 1
-        quarter_index += 1
-    return upcoming_ex_dividend, quarters
-
-
 next_ex_dividend_date, quarters_left = get_remaining_distribution_schedule(
     maturity_date, next_ex_dividend_date
 )
@@ -356,31 +329,24 @@ slider_label = (
 )
 target_stock_price = st.slider(slider_label, min_value=float(lower_c * 0.4), max_value=float(upper_c * 1.6), value=float(defaults["common_price"]), step=1.0)
 
-# Helper engine function to evaluate zones across any specific price input
-def get_payout_for_price(p):
-    if p <= lower_c:
-        ratio = max_r
-        zone = "Below Floor (Max Ratio)"
-    elif p >= upper_c:
-        ratio = min_r
-        zone = "Above Upper Threshold (Min Ratio)"
-    else:
-        ratio = par / p
-        zone = "Inside Collar (Variable)"
-        
-    stock_val = ratio * p
-    total_val = stock_val + total_dividends
-    
-    # Internal Rate of Return Matrix setup
-    if quarters_left:
-        c_flows = [-mkt_prc] + [quarterly_div] * (quarters_left - 1) + [quarterly_div + stock_val]
-        irr_v = npf.irr(c_flows)
-        ann_irr = ((1 + irr_v) ** 4) - 1 if irr_v is not None else 0.0
-    else:
-        ann_irr = 0.0
-    return ratio, stock_val, total_val, ann_irr, zone
+def payout_for_price(price):
+    return get_payout_for_price(
+        price,
+        lower_c,
+        upper_c,
+        par,
+        max_r,
+        min_r,
+        total_dividends,
+        mkt_prc,
+        quarterly_div,
+        quarters_left,
+    )
 
-settlement_ratio, terminal_stock_value, total_val, annualized_irr, scenario_desc = get_payout_for_price(target_stock_price)
+
+settlement_ratio, terminal_stock_value, total_val, annualized_irr, scenario_desc = (
+    payout_for_price(target_stock_price)
+)
 cagr = (total_val / mkt_prc) ** (1 / (quarters_left / 4)) - 1 if mkt_prc > 0 and quarters_left else 0.0
 
 # Render Dashboard Metrics Display Cards
@@ -401,7 +367,7 @@ if HAS_PLOTLY:
     stock_prices = np.linspace(lower_c * 0.4, upper_c * 1.6, 200)
     total_payouts = []
     for p in stock_prices:
-        _, _, t_pay, _, _ = get_payout_for_price(p)
+        _, _, t_pay, _, _ = payout_for_price(p)
         total_payouts.append(t_pay)
         
     fig = go.Figure()
@@ -454,7 +420,7 @@ matrix_prices = sorted(list(set(matrix_prices)))
 
 matrix_rows = []
 for mp in matrix_prices:
-    rat, s_val, t_val, a_irr, z_desc = get_payout_for_price(mp)
+    rat, s_val, t_val, a_irr, z_desc = payout_for_price(mp)
     abs_ret = ((t_val / mkt_prc) - 1) * 100 if mkt_prc > 0 else 0.0
     matrix_rows.append({
         "Hypothetical Stock Price ($)": f"${mp:,.2f}",
