@@ -12,7 +12,11 @@ import re
 import yfinance as yf
 
 # Page styling configuration
-st.set_page_config(page_title="Convertible Preferred Modeler", layout="wide")
+st.set_page_config(
+    page_title="Convertible Preferred Modeler",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
 
 try:
     import plotly.graph_objects as go
