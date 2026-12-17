@@ -407,7 +407,28 @@ if HAS_PLOTLY:
     fig.add_vline(x=net_breakeven_common_price, line_width=1.5, line_dash="dot", line_color="purple", annotation_text=f" True Break-Even Floor: ${net_breakeven_common_price:.2f}", annotation_position="top", annotation_yshift=24)
     
     fig.add_trace(go.Scatter(x=[target_stock_price], y=[total_val], mode='markers', name='Your Simulated Target Point', marker=dict(size=12, color='orange')))
-    fig.update_layout(xaxis_title=f"{settlement_price_label} ($)", yaxis_title="Total Realized Value (Stock + Dividends) ($)", template="plotly_white")
+    chart_x_max = max(
+        float(stock_prices[-1]),
+        defaults["common_price"],
+        net_breakeven_common_price,
+        target_stock_price,
+    )
+    fig.update_layout(
+        xaxis=dict(
+            title=f"{settlement_price_label} ($)",
+            range=[0, chart_x_max],
+        ),
+        yaxis_title="Total Realized Value (Stock + Dividends) ($)",
+        legend=dict(
+            orientation="h",
+            x=0,
+            xanchor="left",
+            y=-0.32,
+            yanchor="top",
+        ),
+        margin=dict(b=120),
+        template="plotly_white",
+    )
     st.plotly_chart(fig, use_container_width=True)
 
 # 7. ADDED SCENARIO MATRIX BLOCK
