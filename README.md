@@ -9,11 +9,10 @@ A web-based financial analytics application built with **Python** and **Streamli
 Follow these steps to run the analytics application on your local computer.
 
 ### 1. Clone or Download the Project
-Ensure you have the application code files organized in a single folder:
+Clone the repository and enter its folder:
 ```bash
-mkdir convertible-modeler
-cd convertible-modeler
-# Place your app.py and requirements.txt files into this directory
+git clone https://github.com/herbeck558/preferred-convertible-calculator.git
+cd preferred-convertible-calculator
 ```
 
 ### 2. Set Up a Virtual Environment (Recommended)
@@ -34,7 +33,7 @@ venv\Scripts\activate
 ### 3. Install Package Dependencies
 Install the required financial math, charting, and streaming libraries using pip:
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-dev.txt
 ```
 
 ### 4. Create the Local Secrets File
@@ -53,7 +52,13 @@ HF_TOKEN = "hf_YOUR_ACTUAL_FREE_READ_TOKEN_HERE"
 ```
 *(Note: You can get a free read-only API token by registering an account at [huggingface.co](https://huggingface.co) and navigating to Settings -> Access Tokens).*
 
-### 5. Launch the Local Application Server
+### 5. Run checks
+```bash
+python -m ruff check app.py convertible_model.py scripts tests
+python -m pytest
+```
+
+### 6. Launch the Local Application Server
 Run the Streamlit execution engine to spin up your browser-based application interface:
 ```bash
 streamlit run app.py
@@ -66,20 +71,19 @@ The console will output a local network address (typically `http://localhost:850
 
 You can host this tool on the web completely for free so other users can access it without executing terminal commands.
 
-### 1. Push Code to GitHub
-1. Create a free account or sign in to [GitHub](https://github.com).
-2. Create a new **public or private** repository named `convertible-modeler`.
-3. Upload your production files into the repository:
-   * `app.py`
-   * `requirements.txt`
-   * `data/convertible_profiles.json`
-   * `data/sec_candidates.json`
-   * *(Do NOT upload the `.streamlit` folder or your `secrets.toml` file to GitHub)*
+### 1. Connect the existing GitHub repository
+The production source is the `main` branch of this repository:
+[`herbeck558/preferred-convertible-calculator`](https://github.com/herbeck558/preferred-convertible-calculator).
+Do not upload local secrets such as `.streamlit/secrets.toml`.
+
+The app is already deployed at
+[`preferred-convertible-calculator.streamlit.app`](https://preferred-convertible-calculator.streamlit.app/).
+To deploy or reconnect it, choose this repository, the `main` branch, and `app.py` as the entry point.
 
 ### 2. Connect to Streamlit Community Cloud
 1. Navigate to [share.streamlit.io](https://streamlit.io) and log in using your GitHub account permissions.
-2. Click the **"Create app"** or **"New app"** button in the dashboard workspace.
-3. Select your `convertible-modeler` repository from the dropdown menu, select the `main` or `master` branch, and set the Main file path entry fields to `app.py`.
+2. Select the existing app or click **"Create app"** if it is no longer configured.
+3. Select this repository, branch `main`, and main file path `app.py`.
 
 ### 3. Configure Production Cloud Secrets
 To ensure the LLM text parser works on your live web address, you must inject your API key into Streamlit's encrypted cloud workspace container:
@@ -96,6 +100,13 @@ To ensure the LLM text parser works on your live web address, you must inject yo
 Click the **"Deploy!"** button. Streamlit will instantly provision an isolated engine container, download the libraries from `requirements.txt`, inject your `HF_TOKEN` securely into the background runtime framework, and publish your secure live tracking link.
 
 ## 🔍 Features & Operational Workflow
+
+### Development and CI
+
+Pull requests run automated linting, unit tests on Python 3.11 and 3.12, Python syntax checks,
+and JSON catalog validation. Dependabot checks for Python dependency and GitHub Actions updates
+weekly. See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the branch workflow and required GitHub
+repository settings.
 
 ### Curated Convertible Offering Catalog
 The app loads model-ready profiles from [`data/convertible_profiles.json`](./data/convertible_profiles.json). Only reviewed profiles with a future mandatory conversion date are selectable; profiles whose mandatory conversion date has passed are hidden. This date-based rule cannot detect early redemptions or conversions. The file currently includes the hand-curated GOOGN, METAM, and KKR profiles. Update its `updated_at` date when changing the curated profiles.
