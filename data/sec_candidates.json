@@ -1,10 +1,61 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-12-15T10:48:55+00:00",
-  "window_start": "2026-11-15",
-  "window_end": "2026-12-15",
+  "last_checked_at": "2026-12-21T21:40:25+00:00",
+  "window_start": "2026-11-21",
+  "window_end": "2026-12-21",
   "failed_accessions": [],
   "candidates": [
+    {
+      "company": "Indaptus Therapeutics, Inc.  (INDP)  (CIK 0001857044)",
+      "cik": "1857044",
+      "filed": "2026-12-18",
+      "accession": "000149315226057279",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1857044/000149315226057279/form8-k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "Axiom Solutions International, Inc.  (AXM)  (CIK 0002130999)",
+      "cik": "2130999",
+      "filed": "2026-12-16",
+      "accession": "000119312526498068",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130999/000119312526498068/d166296d8k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "BKV Corp  (BKV)  (CIK 0001838406)",
+      "cik": "1838406",
+      "filed": "2026-12-16",
+      "accession": "000110465926137646",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1838406/000110465926137646/tm2632053d1_8k.htm",
+      "related_prospectuses": [
+        {
+          "form": "424B2",
+          "filed": "2026-12-07",
+          "accession": "000110465926135018",
+          "url": "https://www.sec.gov/Archives/edgar/data/1838406/000110465926135018/tm2630122-1_424b2.htm"
+        }
+      ],
+      "review_status": "pending",
+      "review_notes": ""
+    },
+    {
+      "company": "RHYTHM PHARMACEUTICALS, INC.  (RYTM)  (CIK 0001649904)",
+      "cik": "1649904",
+      "filed": "2026-12-15",
+      "accession": "000110465926137100",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1649904/000110465926137100/tm2631842d1_8k.htm",
+      "related_prospectuses": [],
+      "review_status": "pending",
+      "review_notes": ""
+    },
     {
       "company": "FLEX LTD.  (FLEX)  (CIK 0000866374)",
       "cik": "866374",
@@ -48,178 +99,6 @@
       "related_prospectuses": [],
       "review_status": "reviewed",
       "review_notes": "Reviewed: these are convertible preferred units of a private LLC, not a publicly traded mandatory-convertible preferred security with the model's required terms."
-    },
-    {
-      "company": "ACCURAY INC  (ARAY)  (CIK 0001138723)",
-      "cik": "1138723",
-      "filed": "2026-11-13",
-      "accession": "000143774926036943",
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1138723/000143774926036943/aray20261111_8k.htm",
-      "related_prospectuses": [],
-      "review_status": "reviewed",
-      "review_notes": "Reviewed: Series A has an 8% cumulative dividend and holder conversion right; issuer-forced conversion is triggered by a stock-price test, not a fixed mandatory conversion date. No collar structure for this model."
-    },
-    {
-      "company": "MERCER INTERNATIONAL INC.  (MERC)  (CIK 0001333274)",
-      "cik": "1333274",
-      "filed": "2026-11-10",
-      "accession": "000119312526454094",
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1333274/000119312526454094/d112556d8k.htm",
-      "related_prospectuses": [],
-      "review_status": "reviewed",
-      "review_notes": "Reviewed: this filing concerns Mercer's Chapter 11 restructuring plan and proposed new convertible preferred securities, not a completed, model-ready public mandatory-convertible offering."
-    },
-    {
-      "company": "CVR ENERGY INC  (CVI)  (CIK 0001376139)",
-      "cik": "1376139",
-      "filed": "2026-11-03",
-      "accession": "000119312526444428",
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526444428/d87305d8k.htm",
-      "related_prospectuses": [
-        {
-          "form": "424B5",
-          "filed": "2026-11-05",
-          "accession": "000119312526448369",
-          "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526448369/d162994d424b5.htm"
-        },
-        {
-          "form": "424B5",
-          "filed": "2026-11-03",
-          "accession": "000119312526444475",
-          "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526444475/d162994d424b5.htm"
-        }
-      ],
-      "review_status": "reviewed",
-      "review_notes": "Reviewed: the A-1 preferred converts at the holder's option; the separate A-2 converts one-for-one after a regulatory waiting period and has no dividends. Neither has the model's collar-based conversion terms."
-    },
-    {
-      "company": "MERCER INTERNATIONAL INC.  (MERC)  (CIK 0001333274)",
-      "cik": "1333274",
-      "filed": "2026-11-03",
-      "accession": "000119312526444106",
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1333274/000119312526444106/d159472d8k.htm",
-      "related_prospectuses": [],
-      "review_status": "reviewed",
-      "review_notes": "Reviewed: this is Mercer's Chapter 11 restructuring announcement describing proposed new convertible preferred securities; the later November 10 filing covers the same plan. Not a completed model-ready public offering."
-    },
-    {
-      "company": "Meta Platforms, Inc.  (META)  (CIK 0001326801)",
-      "cik": "1326801",
-      "filed": "2026-10-29",
-      "accession": "000119312526438017",
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526438017/d183592d8k.htm",
-      "related_prospectuses": [
-        {
-          "form": "424B5",
-          "filed": "2026-11-06",
-          "accession": "000119312526450754",
-          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450754/d44678d424b5.htm"
-        },
-        {
-          "form": "424B5",
-          "filed": "2026-11-05",
-          "accession": "000119312526448015",
-          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526448015/d135326d424b5.htm"
-        },
-        {
-          "form": "424B5",
-          "filed": "2026-11-04",
-          "accession": "000119312526446110",
-          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526446110/d44678d424b5.htm"
-        },
-        {
-          "form": "424B5",
-          "filed": "2026-11-03",
-          "accession": "000119312526444440",
-          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526444440/d135326d424b5.htm"
-        },
-        {
-          "form": "424B5",
-          "filed": "2026-10-28",
-          "accession": "000119312526436410",
-          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436410/d94886d424b5.htm"
-        },
-        {
-          "form": "424B5",
-          "filed": "2026-10-28",
-          "accession": "000119312526436405",
-          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526436405/d133631d424b5.htm"
-        },
-        {
-          "form": "424B5",
-          "filed": "2026-10-26",
-          "accession": "000119312526431043",
-          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431043/d133631d424b5.htm"
-        },
-        {
-          "form": "424B5",
-          "filed": "2026-10-26",
-          "accession": "000119312526431040",
-          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526431040/d94886d424b5.htm"
-        }
-      ],
-      "review_status": "reviewed",
-      "review_notes": "Reviewed: this is the closing filing for Meta's 6.50% Series A Mandatory Convertible Preferred, already represented by the METAM profile in convertible_profiles.json; no duplicate preset added."
-    },
-    {
-      "company": "Limitless X Holdings Inc.  (LIMX)  (CIK 0001803977)",
-      "cik": "1803977",
-      "filed": "2026-10-23",
-      "accession": "000149315226048160",
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1803977/000149315226048160/form8-k.htm",
-      "related_prospectuses": [],
-      "review_status": "reviewed",
-      "review_notes": "Reviewed: Class F converts one-for-one, pays no dividends, and may be forced to convert only on specified events or price/listing triggers. No fixed mandatory conversion date or collar terms."
-    },
-    {
-      "company": "Zevia PBC  (ZVIA)  (CIK 0001854139)",
-      "cik": "1854139",
-      "filed": "2026-10-23",
-      "accession": "000143774926033400",
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926033400/zvia20261022_8k.htm",
-      "related_prospectuses": [],
-      "review_status": "reviewed",
-      "review_notes": "Reviewed: Series A is a private 6% convertible preferred with a $1.448 initial conversion price; issuer-forced conversion is optional after year three and market/listing conditions. No fixed conversion date or collar terms."
-    },
-    {
-      "company": "Lucid Diagnostics Inc.  (LUCD)  (CIK 0001799011)",
-      "cik": "1799011",
-      "filed": "2026-10-22",
-      "accession": "000149315226048114",
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1799011/000149315226048114/form8-k.htm",
-      "related_prospectuses": [],
-      "review_status": "reviewed",
-      "review_notes": "Reviewed: Series C is a private convertible preferred; mandatory conversion applies only in specified designated/fundamental transactions, not on a scheduled date. Not a collar-based model preset."
-    },
-    {
-      "company": "Vivos Therapeutics, Inc.  (VVOS)  (CIK 0001716166)",
-      "cik": "1716166",
-      "filed": "2026-10-19",
-      "accession": "000149315226047601",
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315226047601/form8-k.htm",
-      "related_prospectuses": [],
-      "review_status": "reviewed",
-      "review_notes": "Reviewed: Series C Preferred was issued in connection with an asset-exchange transaction; its certificate provides no mandatory or cumulative dividends and no scheduled mandatory conversion. Not a catalog fit."
-    },
-    {
-      "company": "Vivos Therapeutics, Inc.  (VVOS)  (CIK 0001716166)",
-      "cik": "1716166",
-      "filed": "2026-10-15",
-      "accession": "000149315226047158",
-      "form": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1716166/000149315226047158/form8-k.htm",
-      "related_prospectuses": [],
-      "review_status": "reviewed",
-      "review_notes": "Reviewed: this earlier 8-K announces the same Vivos/SOD asset-exchange transaction later reported with the Series C certificate; no scheduled mandatory-convertible preferred terms."
     }
   ]
 }
